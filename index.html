@@ -567,6 +567,79 @@ a.card[href*="hustle.crediva.dev"] .card-glass-frame .slideshow img.slide {
   margin-bottom: 8px;
   text-transform: none !important;
 }
+
+/* ===== AUTONOMOUS AMBIENT CARD BEHAVIOR ===== */
+
+/* 1. Spoczynkowy podgląd grafik (karty nie są już puste przed najechaniem) */
+.card-glass-frame {
+  opacity: 0.28 !important;
+  transform: translateY(4px) scale(0.98) !important;
+  filter: saturate(0.75) brightness(1.02);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.5s ease !important;
+}
+
+.card:hover .card-glass-frame,
+.card.is-active .card-glass-frame {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: saturate(1) brightness(1) !important;
+}
+
+/* 2. Organiczne, niezależne lewitowanie kart w spoczynku */
+@keyframes cardFloatLeft {
+  0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+  50% { transform: translateY(-7px) rotateX(1.8deg) rotateY(-1.2deg); }
+}
+
+@keyframes cardFloatCenter {
+  0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+  50% { transform: translateY(-9px) rotateX(-1.5deg) rotateY(1.4deg); }
+}
+
+@keyframes cardFloatRight {
+  0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+  50% { transform: translateY(-6px) rotateX(2deg) rotateY(1deg); }
+}
+
+.menu .card:nth-child(1):not(:hover):not(.is-active) {
+  animation: cardFloatLeft 6.2s ease-in-out infinite;
+}
+
+.menu .card:nth-child(2):not(:hover):not(.is-active) {
+  animation: cardFloatCenter 7.5s ease-in-out infinite 1.2s;
+}
+
+.menu .card:nth-child(3):not(:hover):not(.is-active) {
+  animation: cardFloatRight 6.8s ease-in-out infinite 2.5s;
+}
+
+/* 3. Organiczne oddychanie poświaty tła */
+@keyframes ambientGlowPulse {
+  0%, 100% { opacity: 0.08; filter: blur(14px); }
+  50% { opacity: 0.26; filter: blur(20px); }
+}
+
+.card:not(:hover):not(.is-active) .card-glow {
+  animation: ambientGlowPulse 5.5s ease-in-out infinite;
+}
+
+.menu .card:nth-child(2) .card-glow {
+  animation-delay: -1.8s !important;
+}
+
+.menu .card:nth-child(3) .card-glow {
+  animation-delay: -3.6s !important;
+}
+
+/* Zatrzymanie animacji idle w momencie interakcji użytkownika */
+.card:hover,
+.card.is-active,
+body.is-card-hovered .card:hover {
+  animation: none !important;
+}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:ital,wght@0,500;0,700;1,700&display=swap" rel="stylesheet">
 </head>
