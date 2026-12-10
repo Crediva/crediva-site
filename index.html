@@ -549,28 +549,24 @@ a.card[href*="hustle.crediva.dev"] .card-glass-frame .slideshow img.slide {
 
 
   
-  .card-title.card-title-gothic,
   
 
-
-  
-  .card-title.card-title-gothic,
-  
-
-
-  @font-face {
-    font-family: 'GothicPixels';
-    src: url('assets/fonts/GothicPixels.ttf') format('truetype');
-  }
-  .card-title.card-title-gothic,
-  h3.card-title-gothic,
-  .card-title-gothic {
-    font-family: 'GothicPixels', monospace !important;
-    font-size: 26px !important;
-    text-transform: none !important;
-    letter-spacing: 0.5px !important;
-  }
-
+@font-face {
+  font-family: 'GothicPixels';
+  src: url('assets/fonts/GothicPixels.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.card-title-gothic {
+  font-family: 'GothicPixels', monospace !important;
+  font-size: 22px !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.2 !important;
+  margin-top: 4px;
+  margin-bottom: 8px;
+  text-transform: none !important;
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:ital,wght@0,500;0,700;1,700&display=swap" rel="stylesheet">
 </head>
@@ -670,7 +666,7 @@ a.card[href*="hustle.crediva.dev"] .card-glass-frame .slideshow img.slide {
 
       <div class="card-body">
         <span class="card-label">Game Development</span>
-        <h2 class="card-title-delcom">Slavic Quest</h2>
+        <h2 class="card-title-gothic">Slavic Quest</h2>
         <div class="card-reveal">
         <div class="card-reveal-inner">
           <p>A PSX-style brawler set in the concrete blocks at night — from concept art and low-poly models to the final build.</p>
